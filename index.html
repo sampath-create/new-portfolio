@@ -3,963 +3,1860 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Nadamaluru Sampath Kumar — AI/ ML Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sampath Kumar | The Developer Quest</title>
   <meta name="description"
-    content=" AI /machine learning engineer building RAG systems, guardrailed LLM applications and agentic workflows.">
+    content="An interactive gaming portfolio for Nadamaluru Sampath Kumar — Generative AI & Machine Learning Engineer.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@500;700;800&display=swap"
     rel="stylesheet">
   <style>
     :root {
-      --bg: #070b14;
-      --bg2: #0c1220;
-      --card: rgba(255, 255, 255, .04);
-      --ink: #eef2fa;
-      --dim: #97a3ba;
-      --line: rgba(255, 255, 255, .09);
-      --a: #4f8cff;
-      --b: #22d3b6;
-      --head: 'Plus Jakarta Sans', system-ui, sans-serif;
-      --body: 'Inter', system-ui, sans-serif;
-      --mono: 'JetBrains Mono', monospace;
-      --ease: cubic-bezier(.22, 1, .36, 1)
+      --bg: #070913;
+      --panel: rgba(15, 20, 38, 0.92);
+      --line: rgba(79, 140, 255, 0.2);
+      --terminal: #00ff66;
+      --cyan: #00f0ff;
+      --purple: #8b5cf6;
+      --gold: #f59e0b;
+      --crimson: #ff3366;
+      --text: #e2e8f0;
+      --dim: #94a3b8;
+      --mono: 'Fira Code', monospace;
+      --pixel: 'Press Start 2P', monospace;
+      --sans: 'Space Grotesk', -apple-system, sans-serif;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
-      padding: 0
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
     }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 84px
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
     }
 
     body {
-      background: var(--bg);
-      color: var(--ink);
-      font: 16px/1.7 var(--body);
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased
+      min-height: 100vh;
+      background: var(--bg);
+      cursor: default;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none
+    /* ─── CRT Scanline Overlay ─── */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+      background-size: 100% 3px, 3px 100%;
+      opacity: 0.7;
     }
 
-    h1,
-    h2,
-    h3 {
-      font-family: var(--head);
-      letter-spacing: -.025em;
-      line-height: 1.08;
-      font-weight: 700
-    }
-
-    .wrap {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 28px;
-      position: relative;
-      z-index: 2
-    }
-
-    section {
-      padding: 112px 0;
-      position: relative
-    }
-
-    .eyebrow {
-      font: 500 12px var(--mono);
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: var(--b);
-      display: flex;
-      align-items: center;
-      gap: 12px
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 28px;
-      height: 1px;
-      background: var(--b)
-    }
-
-    h2 {
-      font-size: clamp(32px, 4.4vw, 52px);
-      margin: 16px 0 14px
-    }
-
-    .sub {
-      color: var(--dim);
-      max-width: 60ch;
-      font-size: 17px
-    }
-
-    .grad {
-      background: linear-gradient(100deg, var(--a), var(--b));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 26px;
-      border-radius: 12px;
-      font: 600 15px var(--head);
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      cursor: pointer;
-      transition: transform .4s var(--ease), background .3s, border-color .3s, box-shadow .4s
-    }
-
-    .btn:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-      transform: none !important;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      border-color: var(--a);
-      background: rgba(79, 140, 255, .1)
-    }
-
-    .btn.pri {
-      background: linear-gradient(100deg, var(--a), #3b6fe0);
-      border-color: transparent;
-      box-shadow: 0 10px 30px -10px var(--a)
-    }
-
-    .btn.pri:hover {
-      box-shadow: 0 16px 40px -10px var(--a)
-    }
-
-    .form-status {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 14px;
-      line-height: 1.5;
-      display: none;
-    }
-
-    .form-status.success {
-      display: block;
-      background: rgba(34, 211, 182, .12);
-      border: 1px solid rgba(34, 211, 182, .35);
-      color: #22d3b6;
-    }
-
-    .form-status.error {
-      display: block;
-      background: rgba(239, 68, 68, .12);
-      border: 1px solid rgba(239, 68, 68, .35);
-      color: #fca5a5;
-    }
-
-    .rv {
-      opacity: 0;
-      transform: translateY(34px);
-      filter: blur(6px);
-      transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease);
-      transition-delay: var(--d, 0s)
-    }
-
-    .rv.in {
-      opacity: 1;
-      transform: none;
-      filter: none
-    }
-
-    #prog {
+    /* ─── TOP HUD / STATUS BAR ─── */
+    #hud {
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
-      width: 0;
-      background: linear-gradient(90deg, var(--a), var(--b));
-      z-index: 100
-    }
-
-    header {
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 50;
-      padding-top: env(safe-area-inset-top, 0);
-      transition: background .4s, border-color .4s;
-      border-bottom: 1px solid transparent
-    }
-
-    header.s {
-      background: rgba(7, 11, 20, .8);
-      backdrop-filter: blur(14px);
-      border-color: var(--line)
-    }
-
-    nav {
+      right: 0;
+      z-index: 800;
+      padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 72px
+      background: rgba(7, 9, 19, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--line);
+      font-family: var(--mono);
+      font-size: 13px;
     }
 
-    .logo {
-      font: 800 20px var(--head);
-      letter-spacing: -.03em
-    }
-
-    .logo i {
-      font-style: normal;
-      color: var(--b)
-    }
-
-    .links {
-      display: flex;
-      gap: 30px;
-      font: 500 14px var(--body);
-      color: var(--dim)
-    }
-
-    .links a {
-      position: relative;
-      transition: color .3s
-    }
-
-    .links a:hover {
-      color: var(--ink)
-    }
-
-    .links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -6px;
-      height: 2px;
-      width: 0;
-      background: var(--b);
-      transition: width .4s var(--ease)
-    }
-
-    .links a:hover::after {
-      width: 100%
-    }
-
-    nav .btn {
-      padding: 9px 20px;
-      font-size: 14px
-    }
-
-    /* hero */
-    #top {
-      min-height: 100vh;
+    .hud-left {
       display: flex;
       align-items: center;
-      padding: 130px 0 80px;
-      overflow: hidden
+      gap: 16px;
     }
 
-    #gl {
-      position: absolute;
-      inset: 0;
-      z-index: 1
-    }
-
-    #top::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 20% 40%, rgba(7, 11, 20, .1), var(--bg) 85%);
-      z-index: 1;
-      pointer-events: none
-    }
-
-    .hero-in {
-      max-width: 700px
-    }
-
-    .badge {
-      display: inline-flex;
-      gap: 10px;
+    .player-tag {
+      font-family: var(--pixel);
+      font-size: 11px;
+      color: var(--cyan);
+      display: flex;
       align-items: center;
-      border: 1px solid var(--line);
-      background: var(--card);
-      padding: 7px 16px;
-      border-radius: 99px;
-      font: 500 12px var(--mono);
-      color: var(--dim)
+      gap: 8px;
     }
 
-    .badge b {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--b);
-      box-shadow: 0 0 12px var(--b)
+    .hud-hp {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #10b981;
     }
 
-    h1 {
-      font-size: clamp(44px, 7vw, 84px);
-      margin: 26px 0 22px
+    .hud-bar {
+      width: 80px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      overflow: hidden;
     }
 
-    .role {
-      font: 600 clamp(18px, 2.2vw, 24px) var(--head);
-      color: var(--dim);
-      margin-bottom: 16px
+    .hud-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #00f0ff);
+      transition: width 0.3s;
     }
 
-    .cta {
+    .hud-nav {
       display: flex;
       gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 34px
+      align-items: center;
     }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 64px
+    .lvl-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--dim);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-decoration: none;
+      transition: 0.2s;
+      cursor: pointer;
     }
 
-    .stat {
-      padding: 22px;
-      border-radius: 16px;
+    .lvl-btn:hover,
+    .lvl-btn.active {
+      color: #fff;
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.12);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+    }
+
+    .audio-btn {
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--line);
-      background: var(--card);
-      backdrop-filter: blur(8px)
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
     }
 
-    .stat strong {
-      display: block;
-      font: 800 34px var(--head);
-      letter-spacing: -.03em
+    .audio-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
     }
 
-    .stat span {
-      font: 500 11px var(--mono);
-      letter-spacing: .1em;
+    /* ─── CHARACTER COMPANION SPRITE ─── */
+    #hero-char {
+      position: fixed;
+      width: 48px;
+      height: 58px;
+      pointer-events: none;
+      z-index: 850;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s ease-out;
+      will-change: left, top, transform;
+      filter: drop-shadow(0 8px 12px rgba(0, 240, 255, 0.35));
+    }
+
+    .char-sprite {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    /* Idle animation */
+    .char-sprite.idle {
+      animation: charBob 1.2s infinite ease-in-out;
+    }
+
+    @keyframes charBob {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-3px);
+      }
+    }
+
+    /* Run animation */
+    .char-sprite.run {
+      animation: charRun 0.25s infinite alternate ease-in-out;
+    }
+
+    @keyframes charRun {
+      0% {
+        transform: translateY(-2px) rotate(-4deg);
+      }
+
+      100% {
+        transform: translateY(2px) rotate(4deg);
+      }
+    }
+
+    /* Jump animation */
+    .char-sprite.jump {
+      animation: charJump 0.45s ease-out;
+    }
+
+    @keyframes charJump {
+      0% {
+        transform: translateY(0) scale(1, 1);
+      }
+
+      40% {
+        transform: translateY(-26px) scale(0.9, 1.15);
+      }
+
+      70% {
+        transform: translateY(-15px) scale(1, 1);
+      }
+
+      100% {
+        transform: translateY(0) scale(1, 1);
+      }
+    }
+
+    /* ─── BOTTOM DIALOGUE BOX ─── */
+    #dialogue-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(780px, 92vw);
+      background: rgba(10, 14, 28, 0.95);
+      border: 2px solid var(--cyan);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 240, 255, 0.25);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      z-index: 800;
+      backdrop-filter: blur(14px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+    }
+
+    .dialogue-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      border: 2px solid var(--cyan);
+      background: #090c17;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .dialogue-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dialogue-body {
+      flex: 1;
+    }
+
+    .dialogue-speaker {
+      font-family: var(--pixel);
+      font-size: 10px;
+      color: var(--cyan);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dialogue-speaker span.status-chip {
+      font-size: 9px;
+      color: #10b981;
+    }
+
+    .dialogue-text {
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.5;
+      color: #f1f5f9;
+      min-height: 24px;
+    }
+
+    .dialogue-text::after {
+      content: "❚";
+      display: inline-block;
+      color: var(--cyan);
+      animation: cursorBlink 0.8s infinite;
+      margin-left: 4px;
+    }
+
+    @keyframes cursorBlink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* ─── LEVEL WRAPPER & SECTIONS ─── */
+    .game-level {
+      position: relative;
+      min-height: 100vh;
+      padding: 110px 24px 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .level-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-family: var(--pixel);
+      font-size: 10px;
       text-transform: uppercase;
-      color: var(--dim)
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+      border: 1px solid;
     }
 
-    /* 3D tilt cards */
-    .tilt {
-      transform-style: preserve-3d;
-      transition: transform .5s var(--ease), border-color .3s, box-shadow .5s;
-      will-change: transform
+    .level-title {
+      font-family: var(--sans);
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
     }
 
-    .tilt:hover {
-      border-color: rgba(79, 140, 255, .5);
-      box-shadow: 0 30px 60px -30px rgba(79, 140, 255, .45)
+    .level-desc {
+      font-family: var(--mono);
+      font-size: 16px;
+      color: var(--dim);
+      max-width: 64ch;
+      line-height: 1.7;
+      margin-bottom: 34px;
     }
 
-    .tilt>* {
-      transform: translateZ(24px)
+    /* ─── LEVEL 0: BOOT SCREEN ─── */
+    #lvl-0 {
+      background: #000;
+      color: var(--terminal);
+      flex-direction: column;
+      text-align: center;
+      padding: 40px 20px;
     }
 
-    .card {
-      border: 1px solid var(--line);
-      background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
-      border-radius: 20px;
-      padding: 28px
+    .boot-box {
+      max-width: 720px;
+      width: 100%;
+      padding: 34px;
+      border: 2px solid var(--terminal);
+      background: rgba(0, 20, 5, 0.92);
+      border-radius: 12px;
+      box-shadow: 0 0 35px rgba(0, 255, 102, 0.25);
+      font-family: var(--mono);
+      text-align: left;
     }
 
-    .grid {
-      perspective: 1100px
+    .boot-header {
+      font-family: var(--pixel);
+      font-size: 12px;
+      margin-bottom: 20px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0, 255, 102, 0.3);
+      padding-bottom: 12px;
     }
 
-    /* skills */
-    .sk {
+    .boot-log {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--terminal);
+      margin-bottom: 28px;
+    }
+
+    .boot-progress-bar {
+      width: 100%;
+      height: 14px;
+      background: #002b0e;
+      border: 1px solid var(--terminal);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .boot-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--terminal);
+      transition: width 0.15s;
+    }
+
+    .start-btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 18px 24px;
+      background: var(--terminal);
+      color: #000;
+      font-family: var(--pixel);
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(0, 255, 102, 0.4);
+      transition: 0.2s;
+    }
+
+    .start-btn:hover {
+      background: #fff;
+      box-shadow: 0 0 35px #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ─── LEVEL 1: NEON LOBBY ─── */
+    #lvl-1 {
+      background: radial-gradient(circle at 50% 30%, #15102a 0%, #080914 80%);
+    }
+
+    .grid-floor {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 280px;
+      background: linear-gradient(180deg, transparent 0%, rgba(124, 77, 255, 0.15) 100%);
+      perspective: 400px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .grid-floor::after {
+      content: "";
+      position: absolute;
+      inset: -100% 0 0 0;
+      background-image:
+        linear-gradient(rgba(124, 77, 255, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 77, 255, 0.3) 1px, transparent 1px);
+      background-size: 40px 40px;
+      transform: rotateX(70deg);
+      transform-origin: bottom center;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-portal-card {
+      position: relative;
+      background: rgba(18, 22, 42, 0.85);
+      border: 2px solid rgba(0, 240, 255, 0.4);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 240, 255, 0.2);
+      text-align: center;
+    }
+
+    .portal-avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 3px solid var(--cyan);
+      margin: 0 auto 18px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.35);
+    }
+
+    .portal-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .portal-stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 48px
+      gap: 12px;
+      margin-top: 20px;
     }
 
-    .sk h3 {
-      font-size: 19px;
+    .portal-stat {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .portal-stat strong {
+      display: block;
+      font-size: 18px;
+      color: var(--cyan);
+      font-family: var(--mono);
+    }
+
+    .portal-stat span {
+      font-size: 11px;
+      color: var(--dim);
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .game-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-family: var(--pixel);
+      font-size: 11px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .game-btn.pri {
+      background: linear-gradient(135deg, #00f0ff, #7c4dff);
+      color: #050711;
+      box-shadow: 0 10px 25px rgba(0, 240, 255, 0.35);
+      font-weight: 700;
+    }
+
+    .game-btn.pri:hover {
+      box-shadow: 0 15px 35px rgba(0, 240, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .game-btn.sec {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--line);
+      color: #fff;
+    }
+
+    .game-btn.sec:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ─── LEVEL 2: CHARACTER SHEET (ABOUT ME) ─── */
+    #lvl-2 {
+      background: #0d1020;
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .rpg-panel {
+      background: rgba(16, 22, 40, 0.9);
+      border: 2px solid rgba(79, 140, 255, 0.25);
+      border-radius: 18px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .panel-corner {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: var(--gold);
+    }
+
+    .panel-corner.tl {
+      top: 6px;
+      left: 6px;
+      border-top: 2px solid;
+      border-left: 2px solid;
+    }
+
+    .panel-corner.tr {
+      top: 6px;
+      right: 6px;
+      border-top: 2px solid;
+      border-right: 2px solid;
+    }
+
+    .panel-corner.bl {
+      bottom: 6px;
+      left: 6px;
+      border-bottom: 2px solid;
+      border-left: 2px solid;
+    }
+
+    .panel-corner.br {
+      bottom: 6px;
+      right: 6px;
+      border-bottom: 2px solid;
+      border-right: 2px solid;
+    }
+
+    .rpg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 14px;
+    }
+
+    .stat-label {
+      color: var(--dim);
+    }
+
+    .stat-val {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .stat-meter {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .stat-meter-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+    }
+
+    .relic-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .relic-icon {
+      font-size: 20px;
+      width: 40px;
+      height: 40px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ─── LEVEL 3: SKILL TREE ─── */
+    #lvl-3 {
+      background: #080b18;
+    }
+
+    .skill-tree-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .tree-branch {
+      background: rgba(14, 19, 36, 0.88);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 16px;
+      padding: 22px;
+      transition: 0.3s;
+    }
+
+    .tree-branch:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2);
+      transform: translateY(-4px);
+    }
+
+    .branch-head {
+      font-family: var(--pixel);
+      font-size: 11px;
+      color: var(--cyan);
       margin-bottom: 16px;
       display: flex;
       align-items: center;
-      gap: 10px
+      gap: 8px;
     }
 
-    .sk h3 i {
-      width: 9px;
-      height: 9px;
-      border-radius: 3px;
-      background: var(--b);
-      transform: rotate(45deg)
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px
-    }
-
-    .chip {
-      font: 500 12.5px var(--body);
-      padding: 6px 13px;
-      border-radius: 99px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, .03);
-      color: #cfd8ea;
-      transition: .3s var(--ease)
-    }
-
-    .chip:hover {
-      border-color: var(--b);
-      color: #fff;
-      transform: translateY(-2px)
-    }
-
-    /* timeline */
-    .tl {
-      margin-top: 48px;
-      position: relative;
-      padding-left: 34px
-    }
-
-    .tl::before {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: 8px;
-      bottom: 8px;
-      width: 2px;
-      background: linear-gradient(var(--a), var(--b), transparent)
-    }
-
-    .job {
-      position: relative;
-      margin-bottom: 22px
-    }
-
-    .job::before {
-      content: "";
-      position: absolute;
-      left: -34px;
-      top: 34px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 3px solid var(--b);
-      box-shadow: 0 0 16px var(--b)
-    }
-
-    .job .when {
-      font: 500 12px var(--mono);
-      color: var(--b);
-      letter-spacing: .08em
-    }
-
-    .job h3 {
-      font-size: 24px;
-      margin: 8px 0 2px
-    }
-
-    .job .org {
-      color: var(--dim);
-      margin-bottom: 12px
-    }
-
-    ul.pts {
-      list-style: none
-    }
-
-    ul.pts li {
-      position: relative;
-      padding-left: 22px;
+    .skill-node {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 10px 14px;
       margin-bottom: 10px;
-      color: #c3cde0;
-      font-size: 15.5px
-    }
-
-    ul.pts li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 11px;
-      width: 8px;
-      height: 2px;
-      background: var(--b)
-    }
-
-    ul.pts b {
-      color: #fff;
-      font-weight: 600
-    }
-
-    /* projects */
-    .pj {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 36px;
-      margin-bottom: 22px
-    }
-
-    .pj h3 {
-      font-size: 32px;
-      margin: 6px 0 4px
-    }
-
-    .pj .kind {
-      font: 500 12px var(--mono);
-      letter-spacing: .1em;
-      color: var(--b);
-      text-transform: uppercase
-    }
-
-    .pj .chips {
-      margin-top: 18px
-    }
-
-    .pj a.lk {
-      display: inline-flex;
-      margin-top: 18px;
-      font: 600 14px var(--head);
-      color: var(--a);
-      gap: 6px;
-      transition: gap .3s
-    }
-
-    .pj a.lk:hover {
-      gap: 12px
-    }
-
-    .num {
-      font: 800 15px var(--mono);
-      color: var(--dim)
-    }
-
-    /* edu + ach */
-    .two {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      margin-top: 48px
-    }
-
-    .big {
-      font: 800 clamp(44px, 6vw, 72px)/1 var(--head);
-      letter-spacing: -.04em
-    }
-
-    .ach {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 48px
-    }
-
-    .ach p {
-      color: var(--dim);
-      font-size: 15px;
-      margin-top: 12px
-    }
-
-    /* contact */
-    .cg {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      margin-top: 48px;
-      align-items: start
-    }
-
-    .row {
+      font-family: var(--mono);
+      font-size: 13px;
       display: flex;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 15px
+      align-items: center;
+      cursor: pointer;
+      transition: 0.2s;
     }
 
-    .row span:first-child {
-      color: var(--dim)
+    .skill-node:hover {
+      background: rgba(0, 240, 255, 0.15);
+      border-color: var(--cyan);
+      color: #fff;
+      transform: translateX(4px);
     }
 
-    label {
+    .skill-rank {
+      font-size: 10px;
+      color: var(--gold);
+      font-family: var(--pixel);
+    }
+
+    /* ─── LEVEL 4: QUEST LOG (PROJECTS) ─── */
+    #lvl-4 {
+      background: #0c0f1d;
+    }
+
+    .quest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .quest-card {
+      background: rgba(18, 24, 46, 0.9);
+      border: 2px solid rgba(245, 158, 11, 0.25);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.3s;
+    }
+
+    .quest-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(245, 158, 11, 0.25);
+      transform: translateY(-5px);
+    }
+
+    .quest-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .quest-rank {
+      font-family: var(--pixel);
+      font-size: 10px;
+      color: var(--gold);
+    }
+
+    .quest-status {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #10b981;
+      padding: 3px 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border-radius: 4px;
+    }
+
+    .quest-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .quest-sub {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--cyan);
+      margin-bottom: 16px;
+    }
+
+    .quest-loot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .loot-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 99px;
+      color: #cbd5e1;
+    }
+
+    .quest-perks {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--dim);
+      margin-bottom: 22px;
+      padding-left: 18px;
+    }
+
+    .quest-perks li {
+      margin-bottom: 8px;
+    }
+
+    .quest-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-family: var(--pixel);
+      font-size: 10px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .quest-action:hover {
+      color: #fff;
+      text-shadow: 0 0 10px var(--gold);
+    }
+
+    /* ─── LEVEL 5: BOSS ARENA (CONTACT) ─── */
+    #lvl-5 {
+      background: radial-gradient(circle at 50% 40%, #200810 0%, #090306 90%);
+      border-bottom: none;
+    }
+
+    .boss-warning {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--crimson);
+      font-family: var(--pixel);
+      font-size: 12px;
+      margin-bottom: 16px;
+      animation: alertPulse 1.2s infinite;
+    }
+
+    @keyframes alertPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .boss-health-bar {
+      width: 100%;
+      height: 16px;
+      background: #2b0811;
+      border: 2px solid var(--crimson);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .boss-health-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff3366, #ff758c);
+      box-shadow: 0 0 15px var(--crimson);
+    }
+
+    .boss-arena-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .arena-info-card {
+      background: rgba(28, 12, 18, 0.85);
+      border: 2px solid rgba(255, 51, 102, 0.3);
+      border-radius: 18px;
+      padding: 26px;
+    }
+
+    .arena-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--mono);
+      font-size: 14px;
+    }
+
+    .arena-row span {
+      color: var(--dim);
+    }
+
+    .arena-row a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .arena-row a:hover {
+      color: var(--crimson);
+    }
+
+    .contact-form-box {
+      background: rgba(24, 10, 16, 0.92);
+      border: 2px solid var(--crimson);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 0 35px rgba(255, 51, 102, 0.2);
+    }
+
+    .form-label {
       display: block;
       margin-bottom: 16px;
-      font: 500 12px var(--mono);
-      letter-spacing: .1em;
-      color: var(--dim);
-      text-transform: uppercase
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #ff99aa;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
-    input,
-    textarea {
-      display: block;
+    .form-input,
+    .form-textarea {
       width: 100%;
       margin-top: 8px;
-      background: rgba(255, 255, 255, .04);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font: 400 15px var(--body);
-      color: var(--ink);
-      transition: border-color .3s, box-shadow .3s
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 51, 102, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
     }
 
-    input:focus,
-    textarea:focus {
-      outline: 0;
-      border-color: var(--a);
-      box-shadow: 0 0 0 4px rgba(79, 140, 255, .15)
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--crimson);
+      box-shadow: 0 0 16px rgba(255, 51, 102, 0.4);
     }
 
-    .soc {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 22px
+    .attack-btn {
+      width: 100%;
+      background: var(--crimson);
+      color: #fff;
+      font-family: var(--pixel);
+      font-size: 12px;
+      padding: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 51, 102, 0.4);
+      transition: 0.2s;
     }
 
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 34px 0;
-      color: var(--dim);
-      font-size: 14px
+    .attack-btn:hover {
+      background: #ff5588;
+      box-shadow: 0 0 35px var(--crimson);
+      transform: translateY(-2px);
     }
 
-    footer .wrap {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px
+    .attack-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
     }
 
-    @media(max-width:960px) {
-      .links {
-        display: none
+    .form-battle-status {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 13px;
+      display: none;
+    }
+
+    .form-battle-status.victory {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      color: #10b981;
+    }
+
+    .form-battle-status.defeat {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+    }
+
+    /* Screen shake trigger */
+    .screen-shake {
+      animation: shakeAnim 0.4s ease;
+    }
+
+    @keyframes shakeAnim {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
       }
 
-      .sk,
-      .ach {
-        grid-template-columns: 1fr 1fr
+      20% {
+        transform: translate(-8px, 6px);
       }
 
-      .pj,
-      .two,
-      .cg {
-        grid-template-columns: 1fr
+      40% {
+        transform: translate(8px, -6px);
       }
 
-      .stats {
-        grid-template-columns: 1fr 1fr
+      60% {
+        transform: translate(-5px, -3px);
+      }
+
+      80% {
+        transform: translate(5px, 4px);
       }
     }
 
-    @media(max-width:600px) {
-      section {
-        padding: 80px 0
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hud-nav {
+        display: none;
       }
 
-      .wrap {
-        padding: 0 20px
+      .hub-grid,
+      .sheet-grid,
+      .boss-arena-grid {
+        grid-template-columns: 1fr;
       }
 
-      .sk,
-      .ach {
-        grid-template-columns: 1fr
+      #hero-char {
+        display: none;
+        /* Mobile fallback hides chasing sprite, dialogue remains */
       }
 
-      nav .btn {
-        display: none
+      #dialogue-box {
+        bottom: 10px;
+        padding: 12px 14px;
+      }
+
+      .dialogue-text {
+        font-size: 12px;
       }
     }
 
-    @media(prefers-reduced-motion:reduce) {
+    @media (prefers-reduced-motion: reduce) {
       * {
         animation: none !important;
-        transition: none !important
+        transition: none !important;
       }
 
-      .rv {
-        opacity: 1;
-        transform: none;
-        filter: none
+      #hero-char {
+        display: none !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <div id="prog"></div>
-  <header id="hd">
-    <div class="wrap">
-      <nav>
-        <a class="logo" href="#top">Sampath<i>.</i>K</a>
-        <div class="links"><a href="#skills">Skills</a><a href="#experience">Experience</a><a
-            href="#projects">Projects</a><a href="#education">Education</a><a href="#achievements">Achievements</a><a
-            href="#contact">Contact</a></div>
-        <a class="btn pri" href="https://drive.google.com/file/d/1TdVP70Jwh5YeoDZpoIxMCheT30G-gpeK/view?usp=sharing"
-          download>Resume</a>
-      </nav>
+  <!-- Retro CRT Scanline Filter -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- HUD STATUS BAR -->
+  <header id="hud">
+    <div class="hud-left">
+      <div class="player-tag">
+        <span style="color:#00ff66">●</span> DEV_SAMPATH
+      </div>
+      <div class="hud-hp">
+        <span>HP</span>
+        <div class="hud-bar">
+          <div class="hud-bar-fill"></div>
+        </div>
+        <span>100/100</span>
+      </div>
+    </div>
+    <nav class="hud-nav">
+      <a class="lvl-btn" href="#lvl-0">L0:BOOT</a>
+      <a class="lvl-btn" href="#lvl-1">L1:HUB</a>
+      <a class="lvl-btn" href="#lvl-2">L2:STATS</a>
+      <a class="lvl-btn" href="#lvl-3">L3:SKILLS</a>
+      <a class="lvl-btn" href="#lvl-4">L4:QUESTS</a>
+      <a class="lvl-btn" href="#lvl-5">L5:BOSS</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <button id="audio-toggle" class="audio-btn">
+        <span id="audio-icon">🔊</span> SFX: ON
+      </button>
     </div>
   </header>
 
+  <!-- THE DEVELOPER COMPANION SPRITE (SVG PIXEL ART) -->
+  <div id="hero-char" aria-hidden="true">
+    <div class="char-sprite idle" id="char-sprite">
+      <svg width="48" height="58" viewBox="0 0 24 29" fill="none" xmlns="http://www.w3.org/2000/svg"
+        style="image-rendering:pixelated">
+        <!-- Floating shadow -->
+        <ellipse cx="12" cy="27" rx="7" ry="2" fill="rgba(0,0,0,0.4)" />
+        <!-- Hair -->
+        <rect x="7" y="2" width="10" height="4" fill="#1e293b" />
+        <rect x="5" y="4" width="3" height="4" fill="#1e293b" />
+        <rect x="16" y="4" width="3" height="4" fill="#1e293b" />
+        <!-- Face/Skin -->
+        <rect x="7" y="6" width="10" height="7" fill="#f6c89f" />
+        <!-- Glasses Frame -->
+        <rect x="6" y="7" width="5" height="3" fill="#00f0ff" fill-opacity="0.2" stroke="#0f172a" stroke-width="0.8" />
+        <rect x="13" y="7" width="5" height="3" fill="#00f0ff" fill-opacity="0.2" stroke="#0f172a" stroke-width="0.8" />
+        <rect x="11" y="8" width="2" height="1" fill="#0f172a" />
+        <!-- Eyes -->
+        <rect x="8" y="8" width="1.5" height="1.5" fill="#0f172a" />
+        <rect x="15" y="8" width="1.5" height="1.5" fill="#0f172a" />
+        <!-- Smile -->
+        <rect x="10" y="11" width="4" height="1" fill="#884226" />
+        <!-- Cyan Dev Hoodie / Body -->
+        <rect x="6" y="13" width="12" height="8" fill="#0284c7" rx="1" />
+        <rect x="9" y="13" width="6" height="5" fill="#38bdf8" />
+        <rect x="11" y="14" width="2" height="4" fill="#0f172a" />
+        <!-- Hands -->
+        <rect x="4" y="16" width="2" height="3" fill="#f6c89f" />
+        <rect x="18" y="16" width="2" height="3" fill="#f6c89f" />
+        <!-- Legs / Jeans -->
+        <rect id="leg-l" x="8" y="21" width="3" height="5" fill="#1e293b" />
+        <rect id="leg-r" x="13" y="21" width="3" height="5" fill="#1e293b" />
+        <!-- Shoes -->
+        <rect x="7" y="25" width="4" height="2" fill="#00f0ff" />
+        <rect x="13" y="25" width="4" height="2" fill="#00f0ff" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- FIXED RPG DIALOGUE BOX -->
+  <aside id="dialogue-box" aria-live="polite">
+    <div class="dialogue-avatar">
+      <img src="./image.png" alt="Dev Avatar">
+    </div>
+    <div class="dialogue-body">
+      <div class="dialogue-speaker">
+        <span>SAMPATH [LVL 21]</span>
+        <span class="status-chip">● ACTIVE</span>
+      </div>
+      <div id="dialogue-text" class="dialogue-text">System booting... Welcome, Player.</div>
+    </div>
+  </aside>
+
   <main>
-    <section id="top">
-      <canvas id="gl" aria-hidden="true"></canvas>
-      <div class="wrap">
-        <div class="hero-in">
-          <h1 class="rv" style="--d:.1s">Nadamaluru<br><span class="grad">Sampath Kumar</span></h1>
-          <p class="role rv" style="--d:.2s">AI Developer</p>
-          <p class="sub rv" style="--d:.3s">I build RAG systems, guardrailed LLM applications and agentic workflows with
-            LangChain, LangGraph and FastAPI.</p>
-          <div class="cta rv" style="--d:.4s"><a class="btn pri" href="#projects">View projects</a><a class="btn"
-              href="#contact">Contact me</a></div>
+    <!-- LEVEL 0: BOOT SCREEN -->
+    <section id="lvl-0" class="game-level">
+      <div class="boot-box">
+        <div class="boot-header">
+          <span>ANTIGRAVITY BIOS v2.026</span>
+          <span>DEV_PORT: 8080</span>
         </div>
-        <div class="stats grid">
-          <div class="stat tilt rv" style="--d:.6s"><strong>1,000+</strong><span>DSA problems</span></div>
-          <div class="stat tilt rv" style="--d:.7s"><strong>40→80%</strong><span>RAG accuracy</span></div>
-          <div class="stat tilt rv" style="--d:.8s"><strong>~67%</strong><span>Latency reduced</span></div>
+        <div class="boot-log" id="boot-log">
+          <div>> INITIALIZING GENERATIVE AI PIPELINES... [OK]</div>
+          <div>> LOADING QDRANT CLOUD EMBEDDINGS VECTOR DB... [OK]</div>
+          <div>> MOUNTING LANGGRAPH AGENTIC CONTROLLERS... [OK]</div>
+          <div>> CONNECTING 1,000+ DSA COMPETITIVE PROBLEMS... [OK]</div>
+          <div>> PLAYER 1 READY: NADAMALURU SAMPATH KUMAR DETECTED.</div>
         </div>
+        <div class="boot-progress-bar">
+          <div class="boot-progress-fill" id="boot-fill"></div>
+        </div>
+        <button id="press-start-btn" class="start-btn">PRESS START TO ENTER</button>
       </div>
     </section>
 
-    <section id="skills">
-      <div class="wrap">
-        <span class="eyebrow">Skills</span>
-        <h2 class="rv">Technical <span class="grad">skills</span></h2>
-        <div class="sk grid">
-          <div class="card tilt rv">
-            <h3><i></i>Generative AI &amp; LLMs</h3>
-            <div class="chips"><span class="chip">RAG Pipelines</span><span class="chip">Agentic AI</span><span
-                class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Prompt
-                Engineering</span><span class="chip">Embeddings</span><span class="chip">NeMo Guardrails</span><span
-                class="chip">Portkey LLM Gateway</span><span class="chip">Groq API</span><span
-                class="chip">FlashRank</span></div>
-          </div>
-          <div class="card tilt rv" style="--d:.08s">
-            <h3><i></i>Languages</h3>
-            <div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span
-                class="chip">SQL</span></div>
-          </div>
-          <div class="card tilt rv" style="--d:.16s">
-            <h3><i></i>ML &amp; Core CS</h3>
-            <div class="chips"><span class="chip">Machine Learning</span><span class="chip">PyTorch</span><span
-                class="chip">Data Structures &amp; Algorithms</span><span class="chip">Computer Networks</span><span
-                class="chip">Operating Systems</span></div>
-          </div>
-          <div class="card tilt rv">
-            <h3><i></i>Backend &amp; Frontend</h3>
-            <div class="chips"><span class="chip">FastAPI</span><span class="chip">Node.js</span><span
-                class="chip">Express</span><span class="chip">React</span><span class="chip">Streamlit</span></div>
-          </div>
-          <div class="card tilt rv" style="--d:.08s">
-            <h3><i></i>Databases</h3>
-            <div class="chips"><span class="chip">Qdrant Cloud</span><span class="chip">FAISS</span><span
-                class="chip">Chroma</span><span class="chip">MongoDB</span><span class="chip">MySQL</span><span
-                class="chip">Berkeley DB</span></div>
-          </div>
-          <div class="card tilt rv" style="--d:.16s">
-            <h3><i></i>Cloud &amp; Tools</h3>
-            <div class="chips"><span class="chip">AWS</span><span class="chip">Git</span><span
-                class="chip">GitHub</span><span class="chip">Vercel</span><span class="chip">Postman</span><span
-                class="chip">Power BI</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" style="background:var(--bg2)">
-      <div class="wrap">
-        <span class="eyebrow">Work Experience</span>
-        <h2 class="rv">Where I have <span class="grad">worked</span></h2>
-        <div class="tl">
-          <div class="job card rv"><span class="when">APR 2025 – JUL 2025</span>
-            <h3>High Performance Computing Intern</h3>
-            <p class="org">CDAC</p>
-            <ul class="pts">
-              <li>Designed telecom traffic data storage on <b>Berkeley DB</b>, optimizing query performance for
-                large-scale network topology and traffic matrices.</li>
-              <li>Built structured retrieval mechanisms that improved data access efficiency for enterprise-scale
-                datasets.</li>
-            </ul>
-          </div>
-          <div class="job card rv"><span class="when">JUN 2024 – JUL 2024</span>
-            <h3>Event Operations Coordinator</h3>
-            <p class="org">TEDx VVIT</p>
-            <ul class="pts">
-              <li>Coordinated speakers and on-ground logistics within a cross-functional team, ensuring smooth event
-                execution and audience engagement.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="wrap">
-        <span class="eyebrow">Projects</span>
-        <h2 class="rv">Selected <span class="grad">projects</span></h2>
-        <div class="grid" style="margin-top:48px">
-          <article class="pj card tilt rv">
-            <div><span class="num">01</span>
-              <h3>NeuroAssist</h3><span class="kind">Enterprise RAG System</span>
-              <div class="chips"><span class="chip">LangGraph</span><span class="chip">Qdrant Cloud</span><span
-                  class="chip">Gemini Embeddings</span><span class="chip">FlashRank</span><span class="chip">NeMo
-                  Guardrails</span></div><a class="lk" href="https://github.com/sampath-create/production_rag"
-                target="_blank" rel="noopener">View project ↗</a>
+    <!-- LEVEL 1: LOBBY / NEON CITY HUB -->
+    <section id="lvl-1" class="game-level">
+      <div class="grid-floor"></div>
+      <div class="level-container">
+        <div class="hub-grid">
+          <div>
+            <div class="level-badge"
+              style="color:var(--terminal);border-color:var(--terminal);background:rgba(0,255,102,0.08)">
+              <span>★</span> LEVEL 1: NEON HUB
             </div>
-            <ul class="pts">
-              <li>Improved answer accuracy from <b>40% to 80%</b> across 20 evaluation test cases with FlashRank
-                re-ranking in the semantic retrieval pipeline.</li>
-              <li>Reduced end-to-end latency from <b>60s to 20s (~67%)</b> by optimizing the RAG pipeline and query
-                processing.</li>
-              <li>Added NeMo Guardrails: prompt injection and jailbreak protection, off-topic filtering, input/output
-                validation and sensitive-information filtering.</li>
-              <li>Integrated Portkey LLM Gateway with automatic fallback across multiple Groq API keys, plus rate
-                limiting.</li>
-              <li>Built context-aware agentic workflows in LangGraph with multi-step query processing, conversation
-                memory and history-aware query planning.</li>
-            </ul>
-          </article>
-          <article class="pj card tilt rv">
-            <div><span class="num">02</span>
-              <h3>Rukus</h3><span class="kind">Real-Time Chat Platform</span>
-              <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span
-                  class="chip">Express</span><span class="chip">MongoDB</span></div><a class="lk"
-                href="https://rukus.nadamaluru.me" target="_blank" rel="noopener">Live project ↗</a>
+            <h1 class="level-title">Nadamaluru<br><span
+                style="background:linear-gradient(100deg,#00f0ff,#7c4dff);-webkit-background-clip:text;color:transparent">Sampath
+                Kumar</span></h1>
+            <p style="font-family:var(--pixel);font-size:12px;color:var(--cyan);margin-bottom:14px">CLASS: GENAI &amp;
+              ML ENGINEER</p>
+            <p class="level-desc">
+              I architect high-performance RAG pipelines, guardrailed LLM applications, and autonomous agentic workflows
+              with LangChain, LangGraph, and FastAPI.
+            </p>
+            <div class="cta-group">
+              <a class="game-btn pri" href="#lvl-4">VIEW QUESTS [PROJECTS] →</a>
+              <a class="game-btn sec" href="#lvl-5">FINAL BOSS [CONTACT]</a>
+              <a class="game-btn sec"
+                href="https://drive.google.com/file/d/1TdVP70Jwh5YeoDZpoIxMCheT30G-gpeK/view?usp=sharing"
+                target="_blank" rel="noopener">DOWNLOAD RESUME 🡕</a>
             </div>
-            <ul class="pts">
-              <li>Reduced message storage by about <b>40%</b> with disappearing messages and automatic deletion.</li>
-              <li>Secured accounts with JWT authentication, password hashing, protected API routes and input validation.
-              </li>
-              <li>Developed real-time messaging with React, Node.js, Express and MongoDB for secure exchange and
-                efficient storage and retrieval.</li>
-            </ul>
-          </article>
-          <article class="pj card tilt rv">
-            <div><span class="num">03</span>
-              <h3>AIHUB-VVIT</h3><span class="kind">Career-Guidance Platform · Mar 2024</span>
-              <div class="chips"><span class="chip">Career Catalyst</span></div>
-              <a class="lk" href="https://aihub-vvit.github.io" target="_blank" rel="noopener">Live project ↗</a>
+          </div>
+
+          <div class="hero-portal-card">
+            <div class="portal-avatar">
+              <img src="./image.png" alt="Sampath Kumar">
             </div>
-            <ul class="pts">
-              <li>Contributed to a platform that helps junior students explore AI/technology career paths, identify
-                required technical skills and follow structured learning roadmaps.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="education" style="background:var(--bg2)">
-      <div class="wrap">
-        <span class="eyebrow">Education &amp; Certifications</span>
-        <h2 class="rv">Academic <span class="grad">background</span></h2>
-        <div class="two grid">
-          <div class="card tilt rv"><span class="when" style="font:500 12px var(--mono);color:var(--b)">SEP 2023 –
-              PRESENT</span>
-            <h3 style="font-size:26px;margin:10px 0 4px">B.Tech, Computer Science (AI &amp; ML)</h3>
-            <p style="color:var(--dim)">VVIT Nambur</p>
-
-          </div>
-          <div class="card tilt rv" style="--d:.1s">
-            <h3 style="font-size:22px;margin-bottom:18px">Certifications</h3>
-            <div class="chips"><span class="chip">Generative AI (Google Cloud)</span><span class="chip">Agentic AI
-                (Coursera)</span><span class="chip">DSA in Python (NPTEL)</span><span class="chip">Introduction to LLM
-                (NPTEL)</span><span class="chip">AWS Academy Graduate: Cloud Foundations</span><span class="chip">Data
-                Analytics &amp; Visualization Job Simulation (Accenture)</span></div>
-            <h3 style="font-size:18px;margin:24px 0 12px">Languages</h3>
-            <div class="chips"><span class="chip">English (Professional)</span><span class="chip">Telugu
-                (Native)</span><span class="chip">German (Basic)</span></div>
+            <h3 style="font-family:var(--pixel);font-size:13px;color:#fff;margin-bottom:6px">DEV_SAMPATH</h3>
+            <p style="font-family:var(--mono);font-size:12px;color:var(--dim)">B.Tech CSE (AI &amp; ML) · VVIT</p>
+            <div class="portal-stats-row">
+              <div class="portal-stat">
+                <strong>1,000+</strong>
+                <span>DSA Solved</span>
+              </div>
+              <div class="portal-stat">
+                <strong>40→80%</strong>
+                <span>RAG Acc.</span>
+              </div>
+              <div class="portal-stat">
+                <strong>~67%</strong>
+                <span>Latency Cut</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="achievements">
-      <div class="wrap">
-        <span class="eyebrow">Achievements</span>
-        <h2 class="rv">Recognition &amp; <span class="grad">milestones</span></h2>
-        <div class="ach grid">
-          <div class="card tilt rv">
-            <div class="big grad">Top 400</div>
-            <p>Rank in Google PromptWars, demonstrating prompt engineering and problem-solving.</p>
+    <!-- LEVEL 2: CHARACTER SHEET (ABOUT ME) -->
+    <section id="lvl-2" class="game-level">
+      <div class="level-container">
+        <div class="level-badge" style="color:var(--gold);border-color:var(--gold);background:rgba(245,158,11,0.08)">
+          <span>⚔</span> LEVEL 2: CHARACTER SHEET
+        </div>
+        <h2 class="level-title">Stats &amp; Origin <span style="color:var(--gold)">Lore</span></h2>
+        <p class="level-desc">
+          Character attributes leveled up through thousands of competitive coding challenges, enterprise RAG research,
+          and production deployments.
+        </p>
+
+        <div class="sheet-grid">
+          <!-- RPG Stat Panel -->
+          <div class="rpg-panel">
+            <div class="panel-corner tl"></div>
+            <div class="panel-corner tr"></div>
+            <div class="panel-corner bl"></div>
+            <div class="panel-corner br"></div>
+            <div class="rpg-header">
+              <span style="font-family:var(--pixel);font-size:11px;color:var(--gold)">ATTRIBUTES</span>
+              <span style="font-family:var(--mono);font-size:12px;color:var(--cyan)">LVL 21 ARCHITECT</span>
+            </div>
+
+            <div class="stat-row">
+              <span class="stat-label">STR (DSA Problems)</span>
+              <span class="stat-val">1,000+ [S-TIER]</span>
+            </div>
+            <div class="stat-meter">
+              <div class="stat-meter-fill" style="width:96%"></div>
+            </div>
+
+            <div class="stat-row" style="margin-top:16px">
+              <span class="stat-label">INT (RAG Accuracy)</span>
+              <span class="stat-val">80% (+40% Boost)</span>
+            </div>
+            <div class="stat-meter">
+              <div class="stat-meter-fill" style="width:85%"></div>
+            </div>
+
+            <div class="stat-row" style="margin-top:16px">
+              <span class="stat-label">AGI (Pipeline Latency)</span>
+              <span class="stat-val">60s → 20s (~67% Cut)</span>
+            </div>
+            <div class="stat-meter">
+              <div class="stat-meter-fill" style="width:92%"></div>
+            </div>
+
+            <div class="stat-row" style="margin-top:16px">
+              <span class="stat-label">DEX (Google PromptWars)</span>
+              <span class="stat-val">TOP 400 GLOBAL</span>
+            </div>
+            <div class="stat-meter">
+              <div class="stat-meter-fill" style="width:90%"></div>
+            </div>
           </div>
-          <div class="card tilt rv" style="--d:.1s">
-            <div class="big grad">1,000+</div>
-            <p>Data Structures and Algorithms problems solved across competitive programming platforms.</p>
-          </div>
-          <div class="card tilt rv" style="--d:.2s">
-            <div class="big grad">6+</div>
-            <p>Events organized and coordinated at Balotsav VVIT, managing execution and cross-functional work.</p>
+
+          <!-- Equipped Relics & Lore -->
+          <div class="rpg-panel">
+            <div class="panel-corner tl"></div>
+            <div class="panel-corner tr"></div>
+            <div class="panel-corner bl"></div>
+            <div class="panel-corner br"></div>
+            <div class="rpg-header">
+              <span style="font-family:var(--pixel);font-size:11px;color:var(--cyan)">EQUIPPED GUILDS &amp; ROLES</span>
+              <span style="font-family:var(--mono);font-size:12px;color:var(--dim)">CAMPAIGN LOG</span>
+            </div>
+
+            <div class="relic-item">
+              <div>
+                <strong style="color:#fff;font-size:15px">High Performance Computing Intern</strong>
+                <p style="font-family:var(--mono);font-size:12px;color:var(--cyan);margin:2px 0 6px">CDAC · APR 2025 –
+                  JUL 2025</p>
+                <p style="font-size:13px;color:var(--dim);line-height:1.5">Optimized telecom traffic storage using
+                  Berkeley DB, scaling query retrieval for dense network topologies.</p>
+              </div>
+            </div>
+
+            <div class="relic-item" style="border-bottom:none">
+
+              <div>
+                <strong style="color:#fff;font-size:15px">Event Operations Coordinator</strong>
+                <p style="font-family:var(--mono);font-size:12px;color:var(--gold);margin:2px 0 6px">TEDx VVIT · JUN
+                  2024 – JUL 2024</p>
+                <p style="font-size:13px;color:var(--dim);line-height:1.5">Managed speaker coordination, audience
+                  engagement, and logistics in high-tempo cross-functional team.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" style="background:var(--bg2)">
-      <div class="wrap">
-        <span class="eyebrow">Contact</span>
-        <h2 class="rv">Get in <span class="grad">touch</span></h2>
-        <div class="cg">
-          <div class="rv">
-            <div class="row"><span>Email</span><a href="mailto:sampath2005h@gmail.com">sampath2005h@gmail.com</a></div>
-            <div class="row"><span>Phone</span><a href="tel:+917989624678">+91 7989624678</a></div>
-            <div class="soc"><a class="btn pri" href="./Sampath_Kumar_Resume.pdf"
-                download="Sampath_Kumar_Resume.pdf">Download resume</a><a class="btn"
-                href="https://linkedin.com/in/sampath25" target="_blank" rel="noopener">LinkedIn</a><a class="btn"
-                href="https://github.com/sampath-create" target="_blank" rel="noopener">GitHub</a><a class="btn"
-                href="https://leetcode.com/u/sampath-create" target="_blank" rel="noopener">LeetCode</a></div>
+    <!-- LEVEL 3: SKILL TREE -->
+    <section id="lvl-3" class="game-level">
+      <div class="level-container">
+        <div class="level-badge" style="color:var(--cyan);border-color:var(--cyan);background:rgba(0,240,255,0.08)">
+          <span>✦</span> LEVEL 3: TECH SKILL TREE
+        </div>
+        <h2 class="level-title">Mastered <span style="color:var(--cyan)">Abilities</span></h2>
+        <p class="level-desc">
+          Click any skill node to trigger a power-up test! Every node represents verified competencies deployed in real
+          systems.
+        </p>
+
+        <div class="skill-tree-layout">
+          <!-- Branch 1 -->
+          <div class="tree-branch">
+            <div class="branch-head"><span>🧠</span> GEN AI &amp; AGENTS</div>
+            <div class="skill-node" data-skill="RAG Pipelines">
+              <span>RAG Pipelines</span><span class="skill-rank">MAX</span>
+            </div>
+            <div class="skill-node" data-skill="LangGraph">
+              <span>LangGraph</span><span class="skill-rank">LVL 5</span>
+            </div>
+            <div class="skill-node" data-skill="NeMo Guardrails">
+              <span>NeMo Guardrails</span><span class="skill-rank">LVL 4</span>
+            </div>
+            <div class="skill-node" data-skill="FlashRank">
+              <span>FlashRank Re-ranking</span><span class="skill-rank">LVL 5</span>
+            </div>
+            <div class="skill-node" data-skill="Portkey Gateway">
+              <span>Portkey LLM Gateway</span><span class="skill-rank">LVL 4</span>
+            </div>
           </div>
-          <form id="f" class="rv" style="--d:.1s" action="https://formsubmit.co/sampath2005h@gmail.com" method="POST">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <label>Name<input id="nm" name="name" placeholder="Your name" required></label>
-            <label>Email<input id="em" name="email" type="email" placeholder="your.email@example.com" required></label>
-            <label>Message<textarea id="ms" name="message" rows="4" placeholder="How can I help you?"
-                required></textarea></label>
-            <button id="sb" class="btn pri" type="submit" style="width:100%">Send message →</button>
-            <div id="fs" class="form-status"></div>
-          </form>
+
+          <!-- Branch 2 -->
+          <div class="tree-branch">
+            <div class="branch-head"><span>⚙</span> CORE ML &amp; CS</div>
+            <div class="skill-node" data-skill="Python & PyTorch">
+              <span>Python &amp; PyTorch</span><span class="skill-rank">MAX</span>
+            </div>
+            <div class="skill-node" data-skill="Data Structures">
+              <span>DSA (Algorithms)</span><span class="skill-rank">1K+</span>
+            </div>
+            <div class="skill-node" data-skill="Vector Embeddings">
+              <span>Vector Embeddings</span><span class="skill-rank">LVL 5</span>
+            </div>
+            <div class="skill-node" data-skill="Operating Systems">
+              <span>Operating Systems</span><span class="skill-rank">LVL 4</span>
+            </div>
+            <div class="skill-node" data-skill="Computer Networks">
+              <span>Computer Networks</span><span class="skill-rank">LVL 4</span>
+            </div>
+          </div>
+
+          <!-- Branch 3 -->
+          <div class="tree-branch">
+            <div class="branch-head"><span>⚡</span> BACKEND &amp; WEB</div>
+            <div class="skill-node" data-skill="FastAPI">
+              <span>FastAPI</span><span class="skill-rank">LVL 5</span>
+            </div>
+            <div class="skill-node" data-skill="Node.js & Express">
+              <span>Node.js / Express</span><span class="skill-rank">LVL 4</span>
+            </div>
+            <div class="skill-node" data-skill="React">
+              <span>React</span><span class="skill-rank">LVL 4</span>
+            </div>
+            <div class="skill-node" data-skill="Streamlit">
+              <span>Streamlit</span><span class="skill-rank">LVL 5</span>
+            </div>
+            <div class="skill-node" data-skill="Berkeley DB">
+              <span>Berkeley DB</span><span class="skill-rank">LVL 4</span>
+            </div>
+          </div>
+
+          <!-- Branch 4 -->
+          <div class="tree-branch">
+            <div class="branch-head"><span>☁</span> CLOUD &amp; DATA</div>
+            <div class="skill-node" data-skill="Qdrant Cloud">
+              <span>Qdrant Cloud</span><span class="skill-rank">LVL 5</span>
+            </div>
+            <div class="skill-node" data-skill="FAISS / Chroma">
+              <span>FAISS &amp; Chroma</span><span class="skill-rank">LVL 4</span>
+            </div>
+            <div class="skill-node" data-skill="MongoDB / MySQL">
+              <span>MongoDB / MySQL</span><span class="skill-rank">LVL 4</span>
+            </div>
+            <div class="skill-node" data-skill="AWS Academy">
+              <span>AWS Cloud</span><span class="skill-rank">CERT</span>
+            </div>
+            <div class="skill-node" data-skill="Git & GitHub">
+              <span>Git &amp; CI/CD</span><span class="skill-rank">MAX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL 4: QUEST LOG (PROJECTS) -->
+    <section id="lvl-4" class="game-level">
+      <div class="level-container">
+        <div class="level-badge" style="color:var(--gold);border-color:var(--gold);background:rgba(245,158,11,0.08)">
+          <span>📜</span> LEVEL 4: QUEST LOG
+        </div>
+        <h2 class="level-title">Completed <span style="color:var(--gold)">Campaigns</span></h2>
+        <p class="level-desc">
+          Browse through completed missions featuring guardrailed enterprise intelligence, real-time sync, and career
+          guidance.
+        </p>
+
+        <div class="quest-grid">
+          <!-- Quest 01 -->
+          <div class="quest-card">
+            <div>
+              <div class="quest-meta">
+                <span class="quest-rank">RANK S ★★★★★</span>
+                <span class="quest-status">COMPLETED</span>
+              </div>
+              <h3 class="quest-title">NeuroAssist</h3>
+              <p class="quest-sub">Enterprise Guardrailed RAG System</p>
+              <div class="quest-loot">
+                <span class="loot-chip">LangGraph</span>
+                <span class="loot-chip">Qdrant</span>
+                <span class="loot-chip">FlashRank</span>
+                <span class="loot-chip">NeMo Guardrails</span>
+                <span class="loot-chip">Groq</span>
+              </div>
+              <ul class="quest-perks">
+                <li>Boosted answer accuracy from 40% to 80% using FlashRank semantic re-ranking.</li>
+                <li>Reduced end-to-end response latency from 60s down to 20s (~67% speedup).</li>
+                <li>Hardened with NeMo Guardrails against prompt injections, jailbreaks, and sensitive data leakage.
+                </li>
+              </ul>
+            </div>
+            <a class="quest-action" href="https://github.com/sampath-create/production_rag" target="_blank"
+              rel="noopener">
+              OPEN REPOSITORY ↗
+            </a>
+          </div>
+
+          <!-- Quest 02 -->
+          <div class="quest-card">
+            <div>
+              <div class="quest-meta">
+                <span class="quest-rank">RANK A ★★★★☆</span>
+                <span class="quest-status">COMPLETED</span>
+              </div>
+              <h3 class="quest-title">Rukus</h3>
+              <p class="quest-sub">Real-Time Secure Chat Platform</p>
+              <div class="quest-loot">
+                <span class="loot-chip">React</span>
+                <span class="loot-chip">Node.js</span>
+                <span class="loot-chip">Express</span>
+                <span class="loot-chip">MongoDB</span>
+                <span class="loot-chip">JWT</span>
+              </div>
+              <ul class="quest-perks">
+                <li>Saved ~40% server storage via auto-expiring ephemeral message mechanisms.</li>
+                <li>Implemented hardened JWT authentication with hashed credentials and route guards.</li>
+                <li>Low-latency real-time bidirectional communication pipeline.</li>
+              </ul>
+            </div>
+            <a class="quest-action" href="https://rukus.nadamaluru.me" target="_blank" rel="noopener">
+              LAUNCH LIVE DEMO ↗
+            </a>
+          </div>
+
+          <!-- Quest 03 -->
+          <div class="quest-card">
+            <div>
+              <div class="quest-meta">
+                <span class="quest-rank">RANK A ★★★★☆</span>
+                <span class="quest-status">COMPLETED</span>
+              </div>
+              <h3 class="quest-title">AIHUB-VVIT</h3>
+              <p class="quest-sub">Student Career Catalyst Platform</p>
+              <div class="quest-loot">
+                <span class="loot-chip">AI Roadmaps</span>
+                <span class="loot-chip">Web Dev</span>
+                <span class="loot-chip">Mentorship</span>
+              </div>
+              <ul class="quest-perks">
+                <li>Guided junior engineering students into structured Artificial Intelligence roadmaps.</li>
+                <li>Mapped industry skill requirements with actionable hands-on milestones.</li>
+              </ul>
+            </div>
+            <a class="quest-action" href="https://aihub-vvit.github.io" target="_blank" rel="noopener">
+              EXPLORE HUB ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL 5: BOSS ARENA (CONTACT) -->
+    <section id="lvl-5" class="game-level">
+      <div class="level-container">
+        <div class="boss-warning">
+          <span>⚠</span> FINAL BOSS: INCOMING PROJECT CHALLENGE
+        </div>
+        <h2 class="level-title">Boss Arena: <span style="color:var(--crimson)">Ready to Cooperate?</span></h2>
+        <div class="boss-health-bar">
+          <div class="boss-health-fill"></div>
+        </div>
+
+        <div class="boss-arena-grid">
+          <!-- Arena Intel -->
+          <div class="arena-info-card">
+            <h3 style="font-family:var(--pixel);font-size:12px;color:var(--crimson);margin-bottom:18px">CO-OP INTEL</h3>
+            <div class="arena-row">
+              <span>EMAIL TRANSMISSION</span>
+              <a href="mailto:sampath2005h@gmail.com">sampath2005h@gmail.com</a>
+            </div>
+            <div class="arena-row">
+              <span>COMM LINK</span>
+              <a href="tel:+917989624678">+91 7989624678</a>
+            </div>
+            <div class="arena-row">
+              <span>LINKEDIN GUILD</span>
+              <a href="https://linkedin.com/in/sampath25" target="_blank" rel="noopener">in/sampath25 ↗</a>
+            </div>
+            <div class="arena-row">
+              <span>GITHUB ARSENAL</span>
+              <a href="https://github.com/sampath-create" target="_blank" rel="noopener">sampath-create ↗</a>
+            </div>
+            <div class="arena-row">
+              <span>LEETCODE ARENA</span>
+              <a href="https://leetcode.com/u/sampath-create" target="_blank" rel="noopener">sampath-create ↗</a>
+            </div>
+          </div>
+
+          <!-- Battle Action Form -->
+          <div class="contact-form-box">
+            <form id="f" action="https://formsubmit.co/sampath2005h@gmail.com" method="POST">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
+              <label class="form-label">
+                PLAYER NAME
+                <input class="form-input" id="nm" name="name" required placeholder="Enter player or recruiter handle">
+              </label>
+              <label class="form-label">
+                COMM EMAIL
+                <input class="form-input" id="em" name="email" type="email" required placeholder="player@company.com">
+              </label>
+              <label class="form-label">
+                MISSION BRIEF (MESSAGE)
+                <textarea class="form-textarea" id="ms" name="message" rows="4" required
+                  placeholder="Describe your AI quest or project opportunity..."></textarea>
+              </label>
+              <button id="sb" class="attack-btn" type="submit">[ ATTACK / CAST MESSAGE ]</button>
+              <div id="fs" class="form-battle-status"></div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap"><span>© 2026 Nadamaluru Sampath Kumar</span><a href="#top">Back to top ↑</a></div>
-  </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GAME AUDIO & INTERACTION SCRIPTS -->
   <script>
-    const rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    // scroll progress + header
-    const hd = document.getElementById("hd"), pg = document.getElementById("prog");
-    addEventListener("scroll", () => { hd.classList.toggle("s", scrollY > 20); pg.style.width = (scrollY / (document.body.scrollHeight - innerHeight) * 100) + "%" }, { passive: true });
-    // reveal
-    const io = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target) } }), { threshold: .1 });
-    document.querySelectorAll(".rv").forEach(el => io.observe(el));
-    // 3D tilt
-    if (!rm && matchMedia("(pointer:fine)").matches) document.querySelectorAll(".tilt").forEach(el => {
-      el.addEventListener("mousemove", e => {
-        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        el.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`
-      });
-      el.addEventListener("mouseleave", () => el.style.transform = "")
+    // ─── AUDIO ENGINE (Web Audio API Synthesizer) ───
+    let audioCtx = null;
+    let sfxEnabled = true;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    const Sound = {
+      blip: function () {
+        if (!sfxEnabled) return;
+        try {
+          const ctx = getAudioContext();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(800 + Math.random() * 200, ctx.currentTime);
+          gain.gain.setValueAtTime(0.04, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.04);
+        } catch (e) { }
+      },
+      coin: function () {
+        if (!sfxEnabled) return;
+        try {
+          const ctx = getAudioContext();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(987.77, ctx.currentTime); // B5
+          osc.frequency.setValueAtTime(1318.51, ctx.currentTime + 0.08); // E6
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.28);
+        } catch (e) { }
+      },
+      levelUp: function () {
+        if (!sfxEnabled) return;
+        try {
+          const ctx = getAudioContext();
+          const notes = [440, 554.37, 659.25, 880];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
+            gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.2);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + idx * 0.08);
+            osc.stop(ctx.currentTime + idx * 0.08 + 0.2);
+          });
+        } catch (e) { }
+      },
+      boss: function () {
+        if (!sfxEnabled) return;
+        try {
+          const ctx = getAudioContext();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, ctx.currentTime);
+          osc.frequency.linearRampToValueAtTime(80, ctx.currentTime + 0.4);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.45);
+        } catch (e) { }
+      }
+    };
+
+    // Audio toggle button
+    const audioBtn = document.getElementById("audio-toggle");
+    audioBtn.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById("audio-icon").textContent = sfxEnabled ? "🔊" : "🔇";
+      audioBtn.innerHTML = (sfxEnabled ? "<span>🔊</span> SFX: ON" : "<span>🔇</span> SFX: OFF");
+      if (sfxEnabled) Sound.coin();
     });
-    // contact
+
+    // ─── DIALOGUE SYSTEM WITH TYPEWRITER ───
+    const dialogueTextEl = document.getElementById("dialogue-text");
+    const dialogueLines = {
+      "lvl-0": "System booting... Welcome, Player 1. Press START to spawn in the Neon City.",
+      "lvl-1": "Welcome, Developer. Your journey starts here in the Neon City Hub.",
+      "lvl-2": "Character Sheet unlocked! Inspect my battle stats, lore, and experience.",
+      "lvl-3": "Skill Tree active! These are the AI architectures and stacks I've leveled up.",
+      "lvl-4": "Quest Log: Completed high-stakes RAG systems and real-time chat campaigns.",
+      "lvl-5": "WARNING: Final Boss Room entered! Ready to collaborate? Cast your message!"
+    };
+
+    let typewriterTimer = null;
+    function showDialogue(text) {
+      if (!dialogueTextEl) return;
+      clearTimeout(typewriterTimer);
+      dialogueTextEl.textContent = "";
+      let i = 0;
+      function step() {
+        if (i < text.length) {
+          dialogueTextEl.textContent += text.charAt(i);
+          if (i % 3 === 0) Sound.blip();
+          i++;
+          typewriterTimer = setTimeout(step, 24);
+        }
+      }
+      step();
+    }
+
+    // ─── BOOT SCREEN INTERACTION ───
+    const pressStartBtn = document.getElementById("press-start-btn");
+    const bootFill = document.getElementById("boot-fill");
+    let progress = 0;
+    const progressInterval = setInterval(() => {
+      progress += 20;
+      if (bootFill) bootFill.style.width = Math.min(progress, 100) + "%";
+      if (progress >= 100) clearInterval(progressInterval);
+    }, 120);
+
+    pressStartBtn.addEventListener("click", () => {
+      Sound.levelUp();
+      location.hash = "#lvl-1";
+    });
+
+    // ─── CHARACTER COMPANION TRACKING & ANIMATION ───
+    const heroChar = document.getElementById("hero-char");
+    const charSprite = document.getElementById("char-sprite");
+    let charX = window.innerWidth / 2;
+    let charY = window.innerHeight / 2;
+    let targetX = charX;
+    let targetY = charY;
+    let isMoving = false;
+    let moveTimeout = null;
+
+    window.addEventListener("mousemove", (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY + 20; // Offset below mouse cursor
+
+      // Direction flip (face left or right)
+      if (targetX < charX - 4) {
+        charSprite.style.transform = "scaleX(-1)";
+      } else if (targetX > charX + 4) {
+        charSprite.style.transform = "scaleX(1)";
+      }
+
+      isMoving = true;
+      charSprite.classList.remove("idle");
+      charSprite.classList.add("run");
+
+      clearTimeout(moveTimeout);
+      moveTimeout = setTimeout(() => {
+        isMoving = false;
+        charSprite.classList.remove("run");
+        charSprite.classList.add("idle");
+      }, 140);
+    });
+
+    // Character lerp loop
+    function charLoop() {
+      charX += (targetX - charX) * 0.08;
+      charY += (targetY - charY) * 0.08;
+      if (heroChar) {
+        heroChar.style.left = charX + "px";
+        heroChar.style.top = charY + "px";
+      }
+      requestAnimationFrame(charLoop);
+    }
+    charLoop();
+
+    // Skill node power-up jump on click
+    document.querySelectorAll(".skill-node").forEach(node => {
+      node.addEventListener("click", () => {
+        Sound.coin();
+        charSprite.classList.remove("idle", "run");
+        charSprite.classList.add("jump");
+        setTimeout(() => {
+          charSprite.classList.remove("jump");
+          charSprite.classList.add("idle");
+        }, 450);
+        showDialogue(`Power-up verified: [${node.dataset.skill}] activated!`);
+      });
+    });
+
+    // ─── SECTION INTERSECTION OBSERVER & BOSS SHAKE ───
+    let currentLevel = "lvl-0";
+    const levelObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          if (id !== currentLevel) {
+            currentLevel = id;
+            if (dialogueLines[id]) {
+              showDialogue(dialogueLines[id]);
+            }
+            if (id === "lvl-5") {
+              Sound.boss();
+              document.body.classList.add("screen-shake");
+              setTimeout(() => document.body.classList.remove("screen-shake"), 400);
+            } else if (id !== "lvl-0") {
+              Sound.levelUp();
+            }
+
+            // Update top HUD active buttons
+            document.querySelectorAll(".lvl-btn").forEach(btn => {
+              btn.classList.toggle("active", btn.getAttribute("href") === "#" + id);
+            });
+          }
+        }
+      });
+    }, { threshold: 0.35 });
+
+    document.querySelectorAll(".game-level").forEach(lvl => levelObserver.observe(lvl));
+
+    // ─── CONTACT FORM SUBMISSION ───
     const contactForm = document.getElementById("f");
     const submitBtn = document.getElementById("sb");
     const formStatus = document.getElementById("fs");
@@ -977,8 +1874,8 @@
 
       submitBtn.disabled = true;
       const originalText = submitBtn.innerHTML;
-      submitBtn.innerHTML = "Sending...";
-      formStatus.className = "form-status";
+      submitBtn.innerHTML = "CASTING ATTACK...";
+      formStatus.className = "form-battle-status";
       formStatus.style.display = "none";
 
       try {
@@ -992,58 +1889,39 @@
             name: name,
             email: email,
             message: message,
-            _subject: `Portfolio Message from ${name}`
+            _subject: `Boss Arena Challenge from ${name}`
           })
         });
 
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
-          formStatus.className = "form-status success";
-          formStatus.innerHTML = "✓ Message sent successfully! Thank you for reaching out.";
+          Sound.levelUp();
+          formStatus.className = "form-battle-status victory";
+          formStatus.innerHTML = "⚔ CRITICAL HIT! Your message reached Sampath's inbox. Quest accepted!";
+          showDialogue("Mission Brief received! I will review your transmission and reply swiftly.");
           contactForm.reset();
         } else {
-          throw new Error(data.message || "Submission failed");
+          throw new Error(data.message || "Battle spell failed");
         }
       } catch (err) {
-        // Fallback: mailto & webmail options
-        formStatus.className = "form-status error";
+        formStatus.className = "form-battle-status defeat";
         const subject = encodeURIComponent(`Portfolio Message from ${name}`);
         const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
         const mailtoUrl = `mailto:sampath2005h@gmail.com?subject=${subject}&body=${body}`;
         const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=sampath2005h@gmail.com&su=${subject}&body=${body}`;
 
-        formStatus.innerHTML = `Unable to send via background service. Send directly via <a href="${mailtoUrl}" style="text-decoration:underline;color:#fff;">Email App</a> or <a href="${gmailUrl}" target="_blank" rel="noopener" style="text-decoration:underline;color:#fff;">Gmail</a>.`;
+        formStatus.innerHTML = `Battle spell interrupted. Transmit directly via <a href="${mailtoUrl}" style="text-decoration:underline;color:#fff;">Default Email</a> or <a href="${gmailUrl}" target="_blank" rel="noopener" style="text-decoration:underline;color:#fff;">Gmail</a>.`;
         window.open(mailtoUrl, "_blank");
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
       }
     });
-    // 3D hero: neural-network sphere
-    (function () {
-      if (typeof THREE === "undefined") return;
-      const cv = document.getElementById("gl"), sec = cv.parentElement;
-      const R = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2));
-      const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(50, 1, .1, 100); C.position.z = 9;
-      const G = new THREE.Group(); S.add(G);
-      const N = 110, P = [], pos = [];
-      for (let i = 0; i < N; i++) { const p = new THREE.Vector3().setFromSphericalCoords(3 + Math.random() * .5, Math.acos(2 * Math.random() - 1), Math.random() * Math.PI * 2); P.push(p); pos.push(p.x, p.y, p.z) }
-      const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-      G.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: 0x22d3b6, size: .09 })));
-      const L = []; for (let i = 0; i < N; i++)for (let j = i + 1; j < N; j++)if (P[i].distanceTo(P[j]) < 1.5) L.push(P[i].x, P[i].y, P[i].z, P[j].x, P[j].y, P[j].z);
-      const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(L, 3));
-      G.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x4f8cff, transparent: true, opacity: .35 })));
-      const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5, 1), new THREE.MeshBasicMaterial({ color: 0x4f8cff, wireframe: true, transparent: true, opacity: .5 })); G.add(core);
-      let mx = 0, my = 0; addEventListener("mousemove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5 });
-      function size() { const w = sec.clientWidth, h = sec.clientHeight; R.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix(); G.position.x = w > 900 ? 3.4 : 0; G.scale.setScalar(w > 900 ? 1 : .75) }
-      size(); addEventListener("resize", size);
-      let vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(sec);
-      (function loop() {
-        requestAnimationFrame(loop); if (!vis) return;
-        if (!rm) { G.rotation.y += .0018; core.rotation.x += .003 }
-        G.rotation.x += (my * .6 - G.rotation.x) * .04; G.rotation.z += (-mx * .3 - G.rotation.z) * .04; R.render(S, C)
-      })();
-    })();
+
+    // Boot initial dialogue
+    setTimeout(() => {
+      showDialogue(dialogueLines["lvl-0"]);
+    }, 600);
   </script>
 </body>
 
